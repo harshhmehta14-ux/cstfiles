@@ -1,0 +1,30 @@
+* {
+  color: darkgrey;
+}
+
+p {
+  color: darkgreen;
+}
+
+.event-info {
+  background-color: lightyellow;
+  padding: 15px;
+  margin: 20px;
+}
+
+#main-heading {
+  background-color: lightblue;
+  padding: 10px;
+}
+
+h1, p {
+  background-color: lightgrey;
+}
+
+.event-name {
+  color: blue;
+}
+
+.venue {
+  color: red;
+}

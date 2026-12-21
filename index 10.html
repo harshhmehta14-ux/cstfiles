@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="dashboard-heading">Student Academic Performance Dashboard</h1>
+
+    <form id="studentForm" onsubmit="evaluatePerformance(event)">
+      <div class="form-sections">
+
+        
+        <div class="section-card">
+          <h2>Student Details</h2>
+
+          <label for="studentName">Student Name:</label>
+          <input type="text" id="studentName" placeholder="Enter full name" required />
+
+          <label for="studentId">Student ID:</label>
+          <input type="number" id="studentId" placeholder="Enter numeric ID" min="1" required />
+
+          <label for="course">Course:</label>
+          <select id="course" required>
+            <option value="">-- Select Course --</option>
+            <option value="B.Tech CSE">B.Tech CSE</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc IT">B.Sc IT</option>
+          </select>
+
+          <label>Gender:</label>
+          <div class="inline-options">
+            <label><input type="radio" name="gender" value="Male" checked /> Male</label>
+            <label><input type="radio" name="gender" value="Female" /> Female</label>
+            <label><input type="radio" name="gender" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        
+        <div class="section-card">
+          <h2>Subjects &amp; Marks</h2>
+
+          <label>Subjects Enrolled:</label>
+          <ul class="subject-list">
+            <li>
+              <label><input type="checkbox" name="subject" value="Web Development" checked /> Web Development</label>
+            </li>
+            <li>
+              <label><input type="checkbox" name="subject" value="Data Structures" checked /> Data Structures</label>
+            </li>
+            <li>
+              <label><input type="checkbox" name="subject" value="Database Systems" checked /> Database Systems</label>
+            </li>
+          </ul>
+
+          <label for="marks1">Subject 1 Marks (0 - 100):</label>
+          <input type="number" id="marks1" placeholder="Enter marks" min="0" max="100" required />
+
+          <label for="marks2">Subject 2 Marks (0 - 100):</label>
+          <input type="number" id="marks2" placeholder="Enter marks" min="0" max="100" required />
+
+          <label for="marks3">Subject 3 Marks (0 - 100):</label>
+          <input type="number" id="marks3" placeholder="Enter marks" min="0" max="100" required />
+        </div>
+
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn submit-btn">Calculate Performance</button>
+        <button type="reset" class="btn reset-btn">Reset Form</button>
+      </div>
+    </form>
+
+    
+    <div id="output-box" class="output-card">
+      <p>Fill out the student form above and click <strong>Calculate Performance</strong>.</p>
+    </div>
+  </div>
+
+  <script>
+    function evaluatePerformance(event) {
+          event.preventDefault();
+
+          let name = document.getElementById("studentName").value.trim();
+          let studentId = document.getElementById("studentId").value;
+          let course = document.getElementById("course").value;
+          let genderElement = document.querySelector('input[name="gender"]:checked');
+          let gender = genderElement ? genderElement.value : "";
+
+          let selectedSubjects = [];
+          let checkboxes = document.querySelectorAll('input[name="subject"]:checked');
+          for (let i = 0; i < checkboxes.length; i++) {
+            selectedSubjects.push(checkboxes[i].value);
+          }
+
+          let m1 = Number(document.getElementById("marks1").value);
+          let m2 = Number(document.getElementById("marks2").value);
+          let m3 = Number(document.getElementById("marks3").value);
+
+          let output = document.getElementById("output-box");
+
+          let validMarks =
+            m1 >= 0 && m1 <= 100 &&
+            m2 >= 0 && m2 <= 100 &&
+            m3 >= 0 && m3 <= 100;
+
+          if (!validMarks) {
+            output.innerHTML = "<p class='error-msg'>Error: All marks must be between 0 and 100.</p>";
+            return;
+          }
+
+          let total = m1 + m2 + m3;
+          let average = total / 3;
+
+          let passedAll = m1 >= 40 && m2 >= 40 && m3 >= 40;
+          let status = passedAll ? "Pass" : "Fail";
+
+          let grade = "";
+          if (!passedAll) {
+            grade = "Fail";
+          } else if (average >= 90) {
+            grade = "A+";
+          } else if (average >= 80) {
+            grade = "A";
+          } else if (average >= 70) {
+            grade = "B";
+          } else if (average >= 60) {
+            grade = "C";
+          } else if (average >= 40) {
+            grade = "D";
+          } else {
+            grade = "Fail";
+          }
+
+          output.innerHTML =
+            "<h2>Performance Summary</h2>" +
+            "<p><strong>Name:</strong> " + name + " (ID: " + studentId + ")</p>" +
+            "<p><strong>Course:</strong> " + course + " | <strong>Gender:</strong> " + gender + "</p>" +
+            "<p><strong>Subjects:</strong> " + (selectedSubjects.length > 0 ? selectedSubjects.join(", ") : "None") + "</p>" +
+            "<p><strong>Total Marks:</strong> " + total + " / 300</p>" +
+            "<p><strong>Average Marks:</strong> " + average.toFixed(2) + "%</p>" +
+            "<p><strong>Result Status:</strong> " + status + "</p>" +
+            "<p><strong>Grade:</strong> " + grade + "</p>";
+        }
+  </script>
+
+</body>
+</html>

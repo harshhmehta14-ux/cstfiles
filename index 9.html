@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Grading System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="box">
+    <h1>Student Grading System</h1>
+
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter student name" />
+
+    <label for="studentMarks">Marks Obtained (out of 100):</label>
+    <input type="number" id="studentMarks" placeholder="Enter marks (0 - 100)" />
+
+    <button type="button" onclick="calculateGrade()">Calculate Grade</button>
+
+    <div id="result" class="result-box"></div>
+  </div>
+
+  <script>
+    function calculateGrade() {
+          let name = document.getElementById("studentName").value.trim();
+          let marksText = document.getElementById("studentMarks").value;
+          let marks = Number(marksText);
+          let resultDiv = document.getElementById("result");
+
+          if (name === "") {
+            resultDiv.innerHTML = "<p class='error'>Please enter the student's name.</p>";
+            return;
+          }
+
+          if (marksText === "" || isNaN(marks) || marks < 0 || marks > 100) {
+            resultDiv.innerHTML = "<p class='error'>Invalid marks! Please enter marks between 0 and 100.</p>";
+            return;
+          }
+
+          let grade = "";
+
+          if (marks >= 90) {
+            grade = "A+";
+          } else if (marks >= 80) {
+            grade = "A";
+          } else if (marks >= 70) {
+            grade = "B";
+          } else if (marks >= 60) {
+            grade = "C";
+          } else if (marks >= 40) {
+            grade = "D";
+          } else {
+            grade = "Fail";
+          }
+
+          resultDiv.innerHTML =
+            "<h3>Result</h3>" +
+            "<p><strong>Student Name:</strong> " + name + "</p>" +
+            "<p><strong>Marks:</strong> " + marks + " / 100</p>" +
+            "<p><strong>Grade:</strong> " + grade + "</p>";
+        }
+  </script>
+
+</body>
+</html>
